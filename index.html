@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Abdou Dia — Web Designer & Développeur Frontend basé au Sénégal. Création de sites web modernes et performants pour entreprises et startups." />
+  <meta name="keywords" content="web designer, développeur frontend, Sénégal, UI/UX, WordPress, développement web, Dakar" />
+  <meta name="author" content="Abdou Dia" />
+  <meta property="og:title" content="Abdou Dia — Web Designer & Développeur Frontend" />
+  <meta property="og:description" content="Création d'expériences digitales premium pour les entreprises et startups d'Afrique et d'ailleurs." />
+  <meta property="og:type" content="website" />
+  <title>Abdou Dia — Web Designer & Développeur Frontend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f; --bg2: #111118; --bg3: #18181f; --surface: #1e1e28;
+      --border: rgba(255,255,255,0.07); --text: #f0eff5; --text-muted: #8a8a9a;
+      --text-faint: #4a4a5a; --accent: #ff6b35; --accent2: #ff8c5a;
+      --accent-glow: rgba(255,107,53,0.15); --blue: #4a9eff;
+      --blue-glow: rgba(74,158,255,0.12); --radius: 12px; --radius-lg: 20px;
+      --shadow: 0 4px 40px rgba(0,0,0,0.4);
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    [data-theme="light"] {
+      --bg: #fafaf8; --bg2: #f3f2ef; --bg3: #eae9e4; --surface: #ffffff;
+      --border: rgba(0,0,0,0.08); --text: #1a1a22; --text-muted: #5a5a6a;
+      --text-faint: #aaa; --accent-glow: rgba(255,107,53,0.1);
+      --blue-glow: rgba(74,158,255,0.08); --shadow: 0 4px 40px rgba(0,0,0,0.1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; transition: background var(--transition), color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+    input, textarea, select { font-family: var(--font-body); }
+
+    /* LOADER */
+    #loader { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px; transition: opacity 0.6s ease, visibility 0.6s ease; }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-logo { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: var(--text); letter-spacing: -1px; }
+    .loader-logo span { color: var(--accent); }
+    .loader-bar { width: 120px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .loader-bar::after { content: ''; display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--blue)); animation: loadBar 1.5s ease forwards; }
+    @keyframes loadBar { from{width:0} to{width:100%} }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 14px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.15; color: var(--text); }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .section-desc { color: var(--text-muted); font-size: 1.05rem; max-width: 520px; margin-top: 16px; }
+    .section-head { margin-bottom: 64px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-desc { margin: 16px auto 0; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.3px; transition: all var(--transition); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 24px rgba(255,107,53,0.3); }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,107,53,0.4); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .tag { font-size: 0.72rem; font-family: var(--font-mono); padding: 4px 10px; border-radius: 4px; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 24px; transition: all var(--transition); }
+    nav.scrolled { background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    [data-theme="light"] nav.scrolled { background: rgba(250,250,248,0.85); }
+    .nav-inner { max-width: 1180px; margin: 0 auto; height: 70px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); transition: color var(--transition); position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .theme-toggle { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1rem; transition: all var(--transition); }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-btn { display: none; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 8px; border: 1px solid var(--border); }
+    .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--text); transition: all var(--transition); }
+    .menu-btn.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-btn.open span:nth-child(2) { opacity: 0; }
+    .menu-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 24px; flex-direction: column; gap: 20px; z-index: 999; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1rem; font-weight: 500; color: var(--text-muted); padding: 8px 0; }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    #home { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 70px; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(255,107,53,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 80%, rgba(74,158,255,0.05) 0%, transparent 60%); pointer-events: none; }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%); opacity: 0.4; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 50px; font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-muted); margin-bottom: 28px; animation: fadeDown 0.6s ease 0.2s both; }
+    .hero-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; animation: pulse 2s ease infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .hero-title { font-family: var(--font-display); font-size: clamp(2.8rem, 5.5vw, 4.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -2px; margin-bottom: 24px; animation: fadeUp 0.8s ease 0.3s both; }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-subtitle { font-size: 1.1rem; color: var(--text-muted); max-width: 460px; margin-bottom: 40px; line-height: 1.7; animation: fadeUp 0.8s ease 0.4s both; }
+    .hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.5s both; }
+    .hero-scroll { margin-top: 60px; display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-faint); letter-spacing: 2px; text-transform: uppercase; animation: fadeUp 0.8s ease 0.7s both; }
+    .hero-scroll-line { width: 40px; height: 1px; background: var(--text-faint); }
+    .hero-visual { display: flex; justify-content: center; align-items: center; animation: fadeLeft 0.9s ease 0.4s both; }
+    .hero-card { position: relative; width: 380px; max-width: 100%; }
+    .hero-card-main { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .hero-avatar-bg { height: 280px; background: linear-gradient(135deg, #1a1a28 0%, #0d0d1a 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .hero-avatar-bg::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 60%, rgba(255,107,53,0.15) 0%, transparent 70%); }
+    .hero-avatar-letters { font-family: var(--font-display); font-size: 7rem; font-weight: 900; color: rgba(255,255,255,0.06); user-select: none; letter-spacing: -4px; }
+    .hero-avatar-icon { position: absolute; font-size: 6rem; opacity: 0.85; }
+    .hero-card-info { padding: 24px; }
+    .hero-card-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 4px; }
+    .hero-card-role { font-size: 0.85rem; color: var(--accent); font-family: var(--font-mono); margin-bottom: 16px; }
+    .hero-card-stats { display: flex; gap: 20px; }
+    .hero-card-stat-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+    .hero-card-stat-label { font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); }
+    .hero-float-1, .hero-float-2 { position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; display: flex; align-items: center; gap: 10px; backdrop-filter: blur(10px); box-shadow: var(--shadow); }
+    .hero-float-1 { top: -20px; left: -40px; animation: floatA 4s ease-in-out infinite; }
+    .hero-float-2 { bottom: 30px; right: -30px; animation: floatB 4s ease-in-out 2s infinite; }
+    .float-icon { font-size: 1.4rem; }
+    .float-text { font-size: 0.78rem; }
+    .float-text strong { display: block; color: var(--text); font-size: 0.82rem; }
+    .float-text span { color: var(--text-muted); }
+    @keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeLeft { from{opacity:0;transform:translateX(32px)} to{opacity:1;transform:translateX(0)} }
+
+    .marquee-section { padding: 40px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; }
+    .marquee-track { display: flex; gap: 48px; animation: marquee 20s linear infinite; width: max-content; }
+    .marquee-item { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-faint); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; display: flex; align-items: center; gap: 12px; }
+    .marquee-item::after { content: '·'; color: var(--accent); font-size: 1.2rem; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .about-img-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); height: 480px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .about-img-bg { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,107,53,0.08) 0%, rgba(74,158,255,0.05) 100%); }
+    .about-monogram { font-family: var(--font-display); font-size: 9rem; font-weight: 900; color: rgba(255,255,255,0.04); position: absolute; letter-spacing: -6px; }
+    .about-person-icon { font-size: 8rem; position: relative; z-index: 1; opacity: 0.8; }
+    .about-exp-badge { position: absolute; bottom: -20px; right: -20px; background: var(--accent); color: #fff; border-radius: var(--radius); padding: 20px 24px; text-align: center; }
+    .about-exp-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; display: block; line-height: 1; }
+    .about-exp-text { font-size: 0.75rem; opacity: 0.9; font-family: var(--font-mono); }
+    .about-visual { position: relative; }
+    .about-text { color: var(--text-muted); margin-bottom: 20px; line-height: 1.8; }
+    .about-highlight { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin: 28px 0; font-style: italic; color: var(--text-muted); font-size: 0.95rem; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 28px 0; }
+    .skill-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color var(--transition); }
+    .skill-item:hover { border-color: var(--accent); }
+    .skill-icon { font-size: 1.3rem; }
+    .skill-name { font-size: 0.85rem; font-weight: 500; }
+    .skill-level { font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono); }
+    .timeline { margin-top: 40px; }
+    .timeline-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; }
+    .timeline-item { display: flex; gap: 20px; padding-bottom: 28px; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 1px; background: var(--border); }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-dot { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; position: relative; z-index: 1; }
+    .timeline-year { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); margin-bottom: 4px; }
+    .timeline-role { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+    .timeline-company { font-size: 0.82rem; color: var(--text-muted); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .service-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px 28px; transition: all var(--transition); position: relative; overflow: hidden; cursor: default; }
+    .service-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--accent-glow), transparent); opacity: 0; transition: opacity var(--transition); }
+    .service-card:hover { border-color: rgba(255,107,53,0.3); transform: translateY(-4px); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon { width: 56px; height: 56px; border-radius: 14px; background: var(--accent-glow); border: 1px solid rgba(255,107,53,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 24px; }
+    .service-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+    .service-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+    .service-price { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); padding: 6px 12px; background: var(--accent-glow); border-radius: 6px; display: inline-block; }
+    .service-features { margin: 16px 0; }
+    .service-feature { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-muted); padding: 4px 0; }
+    .service-feature::before { content: '→'; color: var(--accent); font-size: 0.75rem; }
+
+    .portfolio-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px; }
+    .filter-btn { padding: 9px 20px; border-radius: 8px; font-size: 0.82rem; font-weight: 500; border: 1px solid var(--border); color: var(--text-muted); background: var(--surface); transition: all var(--transition); }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: all var(--transition); cursor: pointer; }
+    .project-card:hover { border-color: rgba(255,107,53,0.3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .project-thumb { height: 220px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .project-thumb-emoji { font-size: 4rem; z-index: 1; position: relative; }
+    .project-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; gap: 16px; opacity: 0; transition: opacity var(--transition); }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-overlay a { padding: 10px 20px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; }
+    .project-body { padding: 24px; }
+    .project-cat { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+    .project-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .project-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .testimonial-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; transition: all var(--transition); }
+    .testimonial-card:hover { border-color: rgba(255,107,53,0.2); }
+    .testimonial-stars { color: var(--accent); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text { font-size: 0.95rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: var(--accent-glow); border: 2px solid rgba(255,107,53,0.2); }
+    .testimonial-name { font-size: 0.9rem; font-weight: 600; }
+    .testimonial-company { font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono); }
+
+    #cta { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 80px 0; }
+    .cta-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.2; }
+    .cta-title em { font-style: italic; color: var(--accent); }
+    .cta-sub { color: var(--text-muted); margin-top: 12px; font-size: 1rem; }
+    .cta-actions { display: flex; gap: 14px; flex-shrink: 0; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+    .contact-info h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; }
+    .contact-info p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 32px; }
+    .contact-items { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+    .contact-item { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color var(--transition); }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-item-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-glow); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-item-label { font-size: 0.7rem; color: var(--text-faint); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-item-value { font-size: 0.9rem; font-weight: 500; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all var(--transition); }
+    .social-link:hover { border-color: var(--accent); background: var(--accent-glow); }
+    .contact-form-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .form-input, .form-textarea { width: 100%; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; color: var(--text); font-size: 0.9rem; outline: none; transition: border-color var(--transition); }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-faint); }
+    .form-submit { width: 100%; padding: 16px; font-size: 0.9rem; font-weight: 600; border-radius: var(--radius); background: var(--accent); color: #fff; transition: all var(--transition); box-shadow: 0 4px 24px rgba(255,107,53,0.3); }
+    .form-submit:hover { background: var(--accent2); transform: translateY(-2px); }
+    .form-success { display: none; text-align: center; padding: 20px; color: #22c55e; font-size: 0.9rem; font-family: var(--font-mono); }
+    .map-embed { margin-top: 32px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); height: 200px; background: var(--surface); display: flex; align-items: center; justify-content: center; position: relative; }
+    .map-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,10,15,0.7), rgba(10,10,15,0.5)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .map-label { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); letter-spacing: 1px; }
+    .map-city { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+
+    .whatsapp-btn { position: fixed; bottom: 28px; right: 28px; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 20px rgba(37,211,102,0.4); z-index: 900; transition: all var(--transition); }
+    .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 60px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; max-width: 260px; }
+    .footer-col-title { font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-faint); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 0.88rem; color: var(--text-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { padding-top: 28px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-faint); font-family: var(--font-mono); }
+    .footer-copy span { color: var(--accent); }
+
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    #home.active, #home { display: flex !important; }
+
+    .back-top { position: fixed; bottom: 96px; right: 28px; width: 44px; height: 44px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; z-index: 900; opacity: 0; pointer-events: none; transition: all var(--transition); }
+    .back-top.visible { opacity: 1; pointer-events: all; }
+    .back-top:hover { border-color: var(--accent); color: var(--accent); }
+
+    .thumb-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+    .thumb-2 { background: linear-gradient(135deg, #0d1117 0%, #1f2937 100%); }
+    .thumb-3 { background: linear-gradient(135deg, #1a0a00 0%, #2d1200 100%); }
+    .thumb-4 { background: linear-gradient(135deg, #001a1a 0%, #002d2d 100%); }
+    .thumb-5 { background: linear-gradient(135deg, #1a001a 0%, #2d002d 100%); }
+    .thumb-6 { background: linear-gradient(135deg, #0a1a00 0%, #122d00 100%); }
+
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { max-width: 400px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-float-1 { left: -10px; }
+      .hero-float-2 { right: -10px; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 70px 0; }
+      .nav-links, .nav-actions .btn { display: none; }
+      .menu-btn { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 48px; }
+      .hero-subtitle { margin: 0 auto 40px; }
+      .hero-ctas { justify-content: center; }
+      .hero-scroll { justify-content: center; }
+      .hero-visual { display: none; }
+      .cta-inner { flex-direction: column; text-align: center; }
+      .cta-actions { justify-content: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { letter-spacing: -1px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-logo">Abdou<span>.</span></div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <a href="https://wa.me/221700000000" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp" title="Discuter sur WhatsApp">💬</a>
+  <button class="back-top" id="backTop" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showPage('home')">Abdou<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Accueil</a></li>
+        <li><a href="#" onclick="showPage('about')" class="nav-link" data-page="about">À propos</a></li>
+        <li><a href="#" onclick="showPage('services')" class="nav-link" data-page="services">Services</a></li>
+        <li><a href="#" onclick="showPage('portfolio')" class="nav-link" data-page="portfolio">Portfolio</a></li>
+        <li><a href="#" onclick="showPage('contact')" class="nav-link" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Basculer mode sombre/clair">🌙</button>
+        <a href="#" class="btn btn-primary" onclick="showPage('contact')" style="padding:10px 20px;font-size:0.82rem;">Me recruter</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu mobile"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home');closeMobile()">🏠 Accueil</a>
+    <a href="#" onclick="showPage('about');closeMobile()">👤 À propos</a>
+    <a href="#" onclick="showPage('services');closeMobile()">⚡ Services</a>
+    <a href="#" onclick="showPage('portfolio');closeMobile()">🎨 Portfolio</a>
+    <a href="#" onclick="showPage('contact');closeMobile()">📬 Contact</a>
+    <a href="https://wa.me/221700000000" target="_blank" style="color:#25D366">💬 WhatsApp</a>
+  </div>
+
+  <!-- ====== ACCUEIL ====== -->
+  <div id="page-home" class="page-section active">
+    <section id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge"><span class="hero-badge-dot"></span>Disponible pour de nouveaux projets</div>
+          <h1 class="hero-title">Création d'Expériences<br />Digitales <em>Premium</em></h1>
+          <p class="hero-subtitle">Je suis Abdou Dia — Web Designer & Développeur Frontend basé au Sénégal. Je conçois des sites web modernes et performants qui aident les entreprises à se démarquer et à grandir en ligne.</p>
+          <div class="hero-ctas">
+            <a href="#" class="btn btn-primary" onclick="showPage('portfolio')">Voir mes projets ↗</a>
+            <a href="#" class="btn btn-outline" onclick="showPage('contact')">Me recruter</a>
+          </div>
+          <div class="hero-scroll"><div class="hero-scroll-line"></div>Défiler pour explorer</div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-float-1">
+              <div class="float-icon">🎨</div>
+              <div class="float-text"><strong>Design UI/UX</strong><span>Interfaces pixel-perfect</span></div>
+            </div>
+            <div class="hero-card-main">
+              <div class="hero-avatar-bg">
+                <div class="hero-avatar-letters">AD</div>
+                <div class="hero-avatar-icon">👨🏾‍💻</div>
+              </div>
+              <div class="hero-card-info">
+                <div class="hero-card-name">Abdou Dia</div>
+                <div class="hero-card-role">// Web Designer & Dév. Frontend</div>
+                <div class="hero-card-stats">
+                  <div class="hero-card-stat"><div class="hero-card-stat-num">50+</div><div class="hero-card-stat-label">Projets</div></div>
+                  <div class="hero-card-stat"><div class="hero-card-stat-num">5+</div><div class="hero-card-stat-label">Années</div></div>
+                  <div class="hero-card-stat"><div class="hero-card-stat-num">30+</div><div class="hero-card-stat-label">Clients</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-float-2">
+              <div class="float-icon">⚡</div>
+              <div class="float-text"><strong>Livraison rapide</strong><span>Dans les délais, toujours</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <div class="marquee-item">HTML5 & CSS3</div><div class="marquee-item">JavaScript</div>
+        <div class="marquee-item">React</div><div class="marquee-item">WordPress</div>
+        <div class="marquee-item">Design UI/UX</div><div class="marquee-item">Figma</div>
+        <div class="marquee-item">Performance Web</div><div class="marquee-item">Référencement SEO</div>
+        <div class="marquee-item">HTML5 & CSS3</div><div class="marquee-item">JavaScript</div>
+        <div class="marquee-item">React</div><div class="marquee-item">WordPress</div>
+        <div class="marquee-item">Design UI/UX</div><div class="marquee-item">Figma</div>
+        <div class="marquee-item">Performance Web</div><div class="marquee-item">Référencement SEO</div>
+      </div>
+    </div>
+
+    <section class="section" style="background:var(--bg)">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-label">Ce que je fais</div>
+          <h2 class="section-title">Des Services Conçus<br />pour votre <em>Croissance</em></h2>
+          <p class="section-desc">Du concept au lancement, je livre des solutions digitales complètes qui transforment vos visiteurs en clients.</p>
+        </div>
+        <div class="services-grid reveal">
+          <div class="service-card"><div class="service-icon">🎨</div><div class="service-name">Web Design</div><div class="service-desc">Des designs époustouflants et orientés conversion qui reflètent votre identité de marque et impressionnent vos visiteurs.</div><div class="service-price">À partir de 250 000 CFA</div></div>
+          <div class="service-card"><div class="service-icon">⚡</div><div class="service-name">Développement Web</div><div class="service-desc">Des sites web rapides et responsives, codés proprement, optimisés pour la performance et le référencement naturel.</div><div class="service-price">À partir de 400 000 CFA</div></div>
+          <div class="service-card"><div class="service-icon">🔧</div><div class="service-name">WordPress</div><div class="service-desc">Des sites WordPress professionnels avec thèmes personnalisés, plugins et tableaux de bord faciles à gérer.</div><div class="service-price">À partir de 200 000 CFA</div></div>
+          <div class="service-card"><div class="service-icon">📱</div><div class="service-name">Design UI/UX</div><div class="service-desc">Des interfaces centrées utilisateur avec des parcours intuitifs, des maquettes et des prototypes Figma interactifs.</div><div class="service-price">À partir de 150 000 CFA</div></div>
+        </div>
+        <div style="text-align:center;margin-top:40px"><a href="#" class="btn btn-outline" onclick="showPage('services')">Voir tous les services →</a></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--bg2)">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Travaux récents</div>
+          <h2 class="section-title">Projets <em>Sélectionnés</em></h2>
+          <p class="section-desc">Une sélection de mes meilleurs projets, conçus avec soin, stratégie et souci du détail.</p>
+        </div>
+        <div class="portfolio-grid reveal">
+          <div class="project-card"><div class="project-thumb thumb-1"><div class="project-thumb-emoji">🛒</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Voir le projet</a></div></div><div class="project-body"><div class="project-cat">E-Commerce</div><div class="project-title">DakarShop — Boutique en ligne</div><div class="project-desc">Plateforme e-commerce complète pour un commerçant dakarois avec gestion des stocks et paiement mobile.</div><div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">UI/UX</span></div></div></div>
+          <div class="project-card"><div class="project-thumb thumb-2"><div class="project-thumb-emoji">🏨</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Voir le projet</a></div></div><div class="project-body"><div class="project-cat">Hôtellerie</div><div class="project-title">Hôtel Teranga — Réservation en ligne</div><div class="project-desc">Site élégant pour un hôtel de luxe avec réservations en ligne et galerie de chambres.</div><div class="project-tags"><span class="tag">WordPress</span><span class="tag">CSS3</span><span class="tag">SEO</span></div></div></div>
+          <div class="project-card"><div class="project-thumb thumb-3"><div class="project-thumb-emoji">💼</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Voir le projet</a></div></div><div class="project-body"><div class="project-cat">Corporate</div><div class="project-title">Afri-Consult — Site d'agence</div><div class="project-desc">Site corporate pour un cabinet de conseil avec services, équipe et études de cas.</div><div class="project-tags"><span class="tag">HTML5</span><span class="tag">GSAP</span><span class="tag">Figma</span></div></div></div>
+        </div>
+        <div style="text-align:center;margin-top:40px"><a href="#" class="btn btn-outline" onclick="showPage('portfolio')">Voir tous les projets →</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-label">Avis clients</div>
+          <h2 class="section-title">Ce que disent<br />mes <em>Clients</em></h2>
+        </div>
+        <div class="testimonials-grid reveal">
+          <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">« Abdou a complètement transformé notre présence en ligne. Le site qu'il a créé a augmenté nos demandes de 60 % en seulement deux mois. Professionnel, créatif et toujours ponctuel. »</p><div class="testimonial-author"><div class="testimonial-avatar">👩🏾‍💼</div><div><div class="testimonial-name">Aminata Sow</div><div class="testimonial-company">// PDG, SowTech Dakar</div></div></div></div>
+          <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">« Un travail remarquable sur notre plateforme e-commerce. Abdou a parfaitement compris nos besoins et livré bien au-delà de nos attentes. L'expérience mobile est irréprochable. »</p><div class="testimonial-author"><div class="testimonial-avatar">👨🏾‍💼</div><div><div class="testimonial-name">Moussa Diallo</div><div class="testimonial-company">// Fondateur, Galerie Médina</div></div></div></div>
+          <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">« Le site WordPress qu'Abdou a créé pour nous est beau, rapide et facile à gérer. Il a aussi pris le temps de former notre équipe. Je le recommande vivement à toute entreprise africaine. »</p><div class="testimonial-author"><div class="testimonial-avatar">👩🏾</div><div><div class="testimonial-name">Fatou Ndiaye</div><div class="testimonial-company">// Directrice, Hôtels Teranga</div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <div class="cta-inner">
+          <div>
+            <h2 class="cta-title">Prêt à Créer<br />Quelque Chose <em>d'Exceptionnel</em> ?</h2>
+            <p class="cta-sub">Transformons votre vision en une réalité digitale haute performance.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="#" class="btn btn-primary" onclick="showPage('contact')">Démarrer un projet</a>
+            <a href="#" class="btn btn-outline" onclick="showPage('about')">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====== À PROPOS ====== -->
+  <div id="page-about" class="page-section" style="padding-top:70px">
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-img-wrap">
+              <div class="about-img-bg"></div>
+              <div class="about-monogram">AD</div>
+              <div class="about-person-icon">👨🏾‍💻</div>
+            </div>
+            <div class="about-exp-badge"><span class="about-exp-num">5+</span><div class="about-exp-text">Années d'expérience</div></div>
+          </div>
+          <div class="about-content reveal">
+            <div class="section-label">À propos de moi</div>
+            <h1 class="section-title">Passionné par le <em>Craft</em> et le Code</h1>
+            <p class="about-text" style="margin-top:20px">Je suis Abdou Dia, Web Designer et Développeur Frontend basé à Dakar, au Sénégal. Avec plus de 5 ans d'expérience, je me spécialise dans la création d'expériences digitales premium qui allient un design soigné à un code solide et performant.</p>
+            <p class="about-text">Mon parcours a débuté par une profonde passion pour le design visuel, qui s'est naturellement transformée en amour du web. Aujourd'hui, j'accompagne des entreprises, startups et entrepreneurs à travers l'Afrique et au-delà pour bâtir des sites qui ne sont pas seulement beaux — mais qui fonctionnent parfaitement.</p>
+            <div class="about-highlight">« Le design, ce n'est pas seulement l'apparence et le ressenti. Le design, c'est comment ça fonctionne. » — Steve Jobs</div>
+            <div class="section-label">Compétences clés</div>
+            <div class="skills-grid">
+              <div class="skill-item"><span class="skill-icon">🌐</span><div><div class="skill-name">HTML5 / CSS3</div><div class="skill-level">Expert · 5+ ans</div></div></div>
+              <div class="skill-item"><span class="skill-icon">⚡</span><div><div class="skill-name">JavaScript</div><div class="skill-level">Avancé · 4+ ans</div></div></div>
+              <div class="skill-item"><span class="skill-icon">⚛️</span><div><div class="skill-name">React.js</div><div class="skill-level">Avancé · 3+ ans</div></div></div>
+              <div class="skill-item"><span class="skill-icon">🔧</span><div><div class="skill-name">WordPress</div><div class="skill-level">Expert · 5+ ans</div></div></div>
+              <div class="skill-item"><span class="skill-icon">🎨</span><div><div class="skill-name">Figma / UI/UX</div><div class="skill-level">Avancé · 4+ ans</div></div></div>
+              <div class="skill-item"><span class="skill-icon">🚀</span><div><div class="skill-name">SEO & Performance</div><div class="skill-level">Intermédiaire · 3+ ans</div></div></div>
+            </div>
+            <div class="timeline">
+              <div class="timeline-title">Parcours professionnel</div>
+              <div class="timeline-item"><div class="timeline-dot">🚀</div><div><div class="timeline-year">2024 — Présent</div><div class="timeline-role">Web Designer & Développeur Senior</div><div class="timeline-company">Freelance · Remote &amp; Dakar</div></div></div>
+              <div class="timeline-item"><div class="timeline-dot">💼</div><div><div class="timeline-year">2022 — 2024</div><div class="timeline-role">Développeur Frontend</div><div class="timeline-company">Agence Digit-AI · Dakar, Sénégal</div></div></div>
+              <div class="timeline-item"><div class="timeline-dot">🎓</div><div><div class="timeline-year">2020 — 2022</div><div class="timeline-role">Stagiaire Web Design → Junior Dev</div><div class="timeline-company">WebTech Sénégal · Dakar</div></div></div>
+              <div class="timeline-item"><div class="timeline-dot">📚</div><div><div class="timeline-year">2018 — 2020</div><div class="timeline-role">Licence en Informatique</div><div class="timeline-company">Université Cheikh Anta Diop · Dakar</div></div></div>
+            </div>
+            <div style="margin-top:36px;display:flex;gap:14px">
+              <a href="#" class="btn btn-primary" onclick="alert('Le téléchargement du CV serait lié ici !')">⬇ Télécharger mon CV</a>
+              <a href="#" class="btn btn-outline" onclick="showPage('contact')">Me contacter</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====== SERVICES ====== -->
+  <div id="page-services" class="page-section" style="padding-top:70px">
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-label">Services</div>
+          <h1 class="section-title">Ce que je peux faire<br />pour votre <em>Entreprise</em></h1>
+          <p class="section-desc">Des solutions digitales complètes du design au développement — tout ce dont votre marque a besoin pour prospérer en ligne.</p>
+        </div>
+        <div class="services-grid reveal">
+          <div class="service-card"><div class="service-icon">🎨</div><div class="service-name">Web Design</div><div class="service-desc">Des designs personnalisés et visuellement saisissants adaptés à votre marque, conçus pour convertir vos visiteurs.</div><div class="service-features"><div class="service-feature">Design visuel sur mesure</div><div class="service-feature">Alignement identité de marque</div><div class="service-feature">Approche mobile-first</div><div class="service-feature">Livraison prototype Figma</div><div class="service-feature">2 tours de révision inclus</div></div><div class="service-price">À partir de 250 000 CFA (~400 USD)</div></div>
+          <div class="service-card"><div class="service-icon">⚡</div><div class="service-name">Développement Web</div><div class="service-desc">Des sites web propres et performants construits de zéro avec les dernières technologies et les meilleures pratiques.</div><div class="service-features"><div class="service-feature">HTML5 / CSS3 / JavaScript</div><div class="service-feature">React.js pour apps dynamiques</div><div class="service-feature">Optimisation de la vitesse</div><div class="service-feature">Compatibilité multi-navigateurs</div><div class="service-feature">Code structuré SEO-ready</div></div><div class="service-price">À partir de 400 000 CFA (~650 USD)</div></div>
+          <div class="service-card"><div class="service-icon">🔧</div><div class="service-name">Création WordPress</div><div class="service-desc">Des sites WordPress professionnels, faciles à gérer, magnifiquement conçus et construits pour la croissance de votre activité.</div><div class="service-features"><div class="service-feature">Développement de thème custom</div><div class="service-feature">Intégration WooCommerce</div><div class="service-feature">Configuration des plugins</div><div class="service-feature">Session de formation admin</div><div class="service-feature">1 mois de support inclus</div></div><div class="service-price">À partir de 200 000 CFA (~320 USD)</div></div>
+          <div class="service-card"><div class="service-icon">📱</div><div class="service-name">Design UI/UX</div><div class="service-desc">Une conception centrée utilisateur qui crée des interfaces intuitives et engageantes que vos utilisateurs adoreront.</div><div class="service-features"><div class="service-feature">Recherche utilisateur & personas</div><div class="service-feature">Wireframes & parcours utilisateur</div><div class="service-feature">Prototype interactif Figma</div><div class="service-feature">Création de design system</div><div class="service-feature">Guide de tests d'utilisabilité</div></div><div class="service-price">À partir de 150 000 CFA (~240 USD)</div></div>
+          <div class="service-card"><div class="service-icon">🛒</div><div class="service-name">Solutions E-Commerce</div><div class="service-desc">Boutique en ligne complète avec paiements sécurisés, gestion des stocks et une expérience d'achat fluide.</div><div class="service-features"><div class="service-feature">WooCommerce ou Shopify</div><div class="service-feature">Intégration passerelle de paiement</div><div class="service-feature">Design du catalogue produits</div><div class="service-feature">Optimisation du tunnel d'achat</div><div class="service-feature">Intégration analytique</div></div><div class="service-price">À partir de 600 000 CFA (~960 USD)</div></div>
+          <div class="service-card"><div class="service-icon">🔍</div><div class="service-name">SEO & Maintenance</div><div class="service-desc">Suivi régulier — mises à jour, sécurité, optimisation des performances et améliorations SEO pour maintenir votre site au top.</div><div class="service-features"><div class="service-feature">Optimisation SEO on-page</div><div class="service-feature">Rapports mensuels de performance</div><div class="service-feature">Surveillance de la sécurité</div><div class="service-feature">Mises à jour de contenu</div><div class="service-feature">Support technique</div></div><div class="service-price">À partir de 60 000 CFA / mois</div></div>
+        </div>
+        <div style="text-align:center;margin-top:60px;padding:40px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)">
+          <div class="section-label">Vous ne savez pas ce dont vous avez besoin ?</div>
+          <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;margin:12px 0">Parlons de votre projet</h3>
+          <p style="color:var(--text-muted);margin-bottom:24px;font-size:0.95rem">J'offre des appels découverte gratuits de 30 minutes pour comprendre vos besoins et proposer la meilleure solution.</p>
+          <a href="#" class="btn btn-primary" onclick="showPage('contact')">Réserver un appel gratuit</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====== PORTFOLIO ====== -->
+  <div id="page-portfolio" class="page-section" style="padding-top:70px">
+    <section class="section" style="background:var(--bg2)">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-label">Portfolio</div>
+          <h1 class="section-title">Un Travail qui<br /><em>Parle</em> de Lui-même</h1>
+          <p class="section-desc">Plus de 50 projets livrés dans divers secteurs. Chacun conçu avec précision et intention.</p>
+        </div>
+        <div class="portfolio-filters">
+          <button class="filter-btn active" onclick="filterProjects(this,'all')">Tous les projets</button>
+          <button class="filter-btn" onclick="filterProjects(this,'web-design')">Web Design</button>
+          <button class="filter-btn" onclick="filterProjects(this,'development')">Développement</button>
+          <button class="filter-btn" onclick="filterProjects(this,'wordpress')">WordPress</button>
+          <button class="filter-btn" onclick="filterProjects(this,'ecommerce')">E-Commerce</button>
+        </div>
+        <div class="portfolio-grid" id="projectGrid">
+          <div class="project-card reveal" data-cat="web-design development"><div class="project-thumb thumb-1"><div class="project-thumb-emoji">🛒</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Démo live</a><a href="#" class="btn btn-outline" style="font-size:0.78rem;padding:8px 16px;color:#fff;border-color:rgba(255,255,255,0.3)">Détails</a></div></div><div class="project-body"><div class="project-cat">E-Commerce · Web Design</div><div class="project-title">DakarShop — Boutique en ligne</div><div class="project-desc">Plateforme e-commerce complète avec 500+ produits, paiements sécurisés et design mobile-first.</div><div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">UI/UX</span></div></div></div>
+          <div class="project-card reveal" data-cat="wordpress web-design"><div class="project-thumb thumb-2"><div class="project-thumb-emoji">🏨</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Démo live</a><a href="#" class="btn btn-outline" style="font-size:0.78rem;padding:8px 16px;color:#fff;border-color:rgba(255,255,255,0.3)">Détails</a></div></div><div class="project-body"><div class="project-cat">Hôtellerie · WordPress</div><div class="project-title">Hôtel Teranga — Réservation luxe</div><div class="project-desc">Site 5 étoiles élégant avec réservation en ligne, galerie et support multilingue (français/anglais).</div><div class="project-tags"><span class="tag">WordPress</span><span class="tag">CSS3</span><span class="tag">SEO</span></div></div></div>
+          <div class="project-card reveal" data-cat="development web-design"><div class="project-thumb thumb-3"><div class="project-thumb-emoji">💼</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Démo live</a><a href="#" class="btn btn-outline" style="font-size:0.78rem;padding:8px 16px;color:#fff;border-color:rgba(255,255,255,0.3)">Détails</a></div></div><div class="project-body"><div class="project-cat">Corporate · Développement</div><div class="project-title">Afri-Consult — Site d'agence</div><div class="project-desc">Site de cabinet de conseil avec sections animées, études de cas et un backend CMS puissant.</div><div class="project-tags"><span class="tag">HTML5</span><span class="tag">GSAP</span><span class="tag">Figma</span></div></div></div>
+          <div class="project-card reveal" data-cat="ecommerce wordpress"><div class="project-thumb thumb-4"><div class="project-thumb-emoji">🌿</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Démo live</a><a href="#" class="btn btn-outline" style="font-size:0.78rem;padding:8px 16px;color:#fff;border-color:rgba(255,255,255,0.3)">Détails</a></div></div><div class="project-body"><div class="project-cat">E-Commerce · WordPress</div><div class="project-title">Ndaw Nature — Boutique bio</div><div class="project-desc">Boutique WooCommerce pour une marque de cosmétiques bio avec box abonnement et avis clients.</div><div class="project-tags"><span class="tag">WooCommerce</span><span class="tag">PHP</span><span class="tag">UI/UX</span></div></div></div>
+          <div class="project-card reveal" data-cat="web-design development"><div class="project-thumb thumb-5"><div class="project-thumb-emoji">🏫</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Démo live</a><a href="#" class="btn btn-outline" style="font-size:0.78rem;padding:8px 16px;color:#fff;border-color:rgba(255,255,255,0.3)">Détails</a></div></div><div class="project-body"><div class="project-cat">Éducation · Développement</div><div class="project-title">EduSénégal — Plateforme e-learning</div><div class="project-desc">Plateforme d'apprentissage en ligne avec cours, vidéos, quiz et tableau de bord étudiant.</div><div class="project-tags"><span class="tag">React</span><span class="tag">Firebase</span><span class="tag">CSS3</span></div></div></div>
+          <div class="project-card reveal" data-cat="wordpress web-design"><div class="project-thumb thumb-6"><div class="project-thumb-emoji">🍽️</div><div class="project-overlay"><a href="#" class="btn btn-primary" style="font-size:0.78rem;padding:8px 16px">Démo live</a><a href="#" class="btn btn-outline" style="font-size:0.78rem;padding:8px 16px;color:#fff;border-color:rgba(255,255,255,0.3)">Détails</a></div></div><div class="project-body"><div class="project-cat">Restaurant · WordPress</div><div class="project-title">Savana Restaurant — Menu & Réservation</div><div class="project-desc">Site restaurant avec réservation en ligne, gestion des menus et programme de fidélité.</div><div class="project-tags"><span class="tag">WordPress</span><span class="tag">CSS3</span><span class="tag">JS</span></div></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====== CONTACT ====== -->
+  <div id="page-contact" class="page-section" style="padding-top:70px">
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <div class="section-label">Prendre contact</div>
+          <h1 class="section-title">Construisons Quelque<br />Chose <em>Ensemble</em></h1>
+          <p class="section-desc">Vous avez un projet en tête ? Parlons-en. Je réponds sous 24h, du lundi au vendredi.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3>Coordonnées</h3>
+            <p>Que vous ayez un brief complet ou simplement une idée, écrivez-moi et commençons la conversation. Aucun engagement requis.</p>
+            <div class="contact-items">
+              <div class="contact-item"><div class="contact-item-icon">📧</div><div><div class="contact-item-label">E-mail</div><div class="contact-item-value">abdou@abdoudia.dev</div></div></div>
+              <div class="contact-item"><div class="contact-item-icon">📍</div><div><div class="contact-item-label">Localisation</div><div class="contact-item-value">Dakar, Sénégal 🇸🇳</div></div></div>
+              <div class="contact-item"><div class="contact-item-icon">⏰</div><div><div class="contact-item-label">Disponibilité</div><div class="contact-item-value">Lun–Ven, 9h–18h GMT</div></div></div>
+              <a href="https://wa.me/221700000000" target="_blank" class="contact-item" style="border-color:rgba(37,211,102,0.3)"><div class="contact-item-icon" style="background:rgba(37,211,102,0.1)">💬</div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value" style="color:#25D366">+221 70 000 00 00</div></div></a>
+            </div>
+            <div class="section-label" style="margin-bottom:16px">Me suivre</div>
+            <div class="social-links">
+              <a href="#" class="social-link" title="LinkedIn">in</a>
+              <a href="#" class="social-link" title="Behance">Be</a>
+              <a href="#" class="social-link" title="GitHub">⌥</a>
+              <a href="#" class="social-link" title="Twitter">𝕏</a>
+              <a href="#" class="social-link" title="Instagram">◎</a>
+            </div>
+            <div class="map-embed">
+              <div style="font-size:4rem;position:absolute;opacity:0.15">🗺️</div>
+              <div class="map-overlay">
+                <div style="font-size:2rem">📍</div>
+                <div class="map-city">Dakar</div>
+                <div class="map-label">Sénégal · Afrique de l'Ouest</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form-wrap reveal">
+            <div class="section-label">Envoyer un message</div>
+            <div style="height:16px"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="fname">Prénom</label><input class="form-input" type="text" id="fname" placeholder="Jean" /></div>
+              <div class="form-group"><label class="form-label" for="lname">Nom</label><input class="form-input" type="text" id="lname" placeholder="Dupont" /></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="email">Adresse e-mail</label><input class="form-input" type="email" id="email" placeholder="jean@entreprise.com" /></div>
+            <div class="form-group"><label class="form-label" for="service">Service souhaité</label><select class="form-input" id="service" style="appearance:none;cursor:pointer"><option value="">Choisir un service...</option><option>Web Design</option><option>Développement Web</option><option>Création WordPress</option><option>Design UI/UX</option><option>E-Commerce</option><option>SEO & Maintenance</option><option>Autre</option></select></div>
+            <div class="form-group"><label class="form-label" for="budget">Budget estimé</label><select class="form-input" id="budget" style="appearance:none;cursor:pointer"><option value="">Sélectionner un budget...</option><option>100 000 – 250 000 CFA</option><option>250 000 – 500 000 CFA</option><option>500 000 – 1 000 000 CFA</option><option>1 000 000+ CFA</option></select></div>
+            <div class="form-group"><label class="form-label" for="message">Votre message</label><textarea class="form-textarea" id="message" placeholder="Décrivez votre projet, vos objectifs et vos délais..."></textarea></div>
+            <button class="form-submit" onclick="handleSubmit()">Envoyer le message →</button>
+            <div class="form-success" id="formSuccess">✅ Message envoyé avec succès ! Je vous réponds sous 24 heures.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-family:var(--font-display);font-size:1.6rem;font-weight:900;margin-bottom:14px">Abdou<span style="color:var(--accent)">.</span></div>
+          <p class="footer-brand-desc">Web Designer & Développeur Frontend basé à Dakar, Sénégal. Création d'expériences digitales premium qui font grandir les entreprises.</p>
+          <div class="social-links" style="margin-top:20px">
+            <a href="#" class="social-link" title="LinkedIn">in</a>
+            <a href="#" class="social-link" title="Behance">Be</a>
+            <a href="#" class="social-link" title="GitHub">⌥</a>
+            <a href="#" class="social-link" title="Twitter">𝕏</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showPage('home')">Accueil</a></li>
+            <li><a href="#" onclick="showPage('about')">À propos</a></li>
+            <li><a href="#" onclick="showPage('services')">Services</a></li>
+            <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showPage('services')">Web Design</a></li>
+            <li><a href="#" onclick="showPage('services')">Développement</a></li>
+            <li><a href="#" onclick="showPage('services')">WordPress</a></li>
+            <li><a href="#" onclick="showPage('services')">Design UI/UX</a></li>
+            <li><a href="#" onclick="showPage('services')">E-Commerce</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="mailto:abdou@abdoudia.dev">abdou@abdoudia.dev</a></li>
+            <li><a href="https://wa.me/221700000000">+221 70 000 00 00</a></li>
+            <li><a href="#">Dakar, Sénégal 🇸🇳</a></li>
+            <li><a href="#" onclick="showPage('contact')">Réserver un appel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 <span>Abdou Dia</span>. Tous droits réservés. Conçu avec ❤️ à Dakar.</div>
+        <div style="display:flex;gap:20px">
+          <a href="#" style="font-size:0.78rem;color:var(--text-faint);font-family:var(--font-mono)">Politique de confidentialité</a>
+          <a href="#" style="font-size:0.78rem;color:var(--text-faint);font-family:var(--font-mono)">Conditions d'utilisation</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 1800); });
+
+    const themeToggle = document.getElementById('themeToggle');
+    let isDark = true;
+    themeToggle.addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      themeToggle.textContent = isDark ? '🌙' : '☀️';
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+      document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => { menuBtn.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+    function closeMobile() { menuBtn.classList.remove('open'); mobileMenu.classList.remove('open'); }
+
+    function showPage(page) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(l => { l.classList.toggle('active', l.getAttribute('data-page') === page); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      closeMobile();
+      setTimeout(triggerReveals, 100);
+    }
+
+    function triggerReveals() {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => { if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 80); } });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => { el.classList.remove('visible'); observer.observe(el); });
+    }
+    triggerReveals();
+
+    function filterProjects(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        const show = cat === 'all' || (card.getAttribute('data-cat') || '').includes(cat);
+        card.style.display = show ? 'block' : 'none';
+      });
+    }
+
+    function handleSubmit() {
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      if (!email || !message) { alert('Veuillez renseigner au minimum votre e-mail et votre message.'); return; }
+      const s = document.getElementById('formSuccess');
+      s.style.display = 'block';
+      setTimeout(() => { s.style.display = 'none'; }, 5000);
+    }
+  </script>
+</body>
+</html>
